@@ -3,20 +3,20 @@
 Thesis: in a 6-hour sprint the paid places go to bots that catch a
 CONFIRMED breakout and then get out fast. A coin only earns an entry when
 its real SOL reserve is breaking out right now — the reserve is ramping
-over both a long window (70 slots) and a short window (25 slots) and is
-sitting at or within a hair of its recent high — on broad retail flow
-(many distinct buyers, many buys, little selling, no dominant whale).
+over both a long window (70 slots, >=1.30x) and a short window (25 slots,
+>=1.05x) and is sitting within 5% of its recent high — on broad retail
+flow (many distinct buyers, many buys, little selling, no dominant whale).
 That double confirmation is what separates a breakout from a coin that
 merely drifted up an hour ago.
 
 Once in, the bot banks early and lets the rest run: at +80% it sells half
 the position (profit in the bank, whatever happens next), then the
 remainder rides a trailing stop armed at 2.2x with a 25% giveback, a hard
-5x take-profit, a 0.90 stop-loss, a 240-slot max hold, a stale exit and a
+6x take-profit, a 0.90 stop-loss, a 450-slot max hold, a stale exit and a
 reserve-collapse exit. Winners are pressed, but only while they are still
-in profit and the reserve is still climbing: up to four 0.40 SOL adds,
+in profit and the reserve is still climbing: up to five 0.50 SOL adds,
 spaced 8 slots apart, while the gain is >= 1.0 and the reserve ramp is
-still >= 1.10.
+still >= 1.10 (total position cost < 3.80 SOL).
 
 Second wave: a coin is never a one-shot. After a full exit, the bot
 watches the coin again; if it prints a NEW reserve high above its old
@@ -54,10 +54,10 @@ ENTRY_MAX_AGE = 140
 ENTRY_MIN_REAL = 6.0         # SOL of real quote reserve
 ENTRY_MAX_REAL = 50.0
 RAMP_LONG_SPAN = 70          # long confirmation window (slots)
-ENTRY_MIN_RAMP_LONG = 1.35   # reserve multiple over the long window
+ENTRY_MIN_RAMP_LONG = 1.30   # reserve multiple over the long window
 RAMP_SHORT_SPAN = 25         # short confirmation window (slots)
-ENTRY_MIN_RAMP_SHORT = 1.12  # reserve multiple over the short window
-ENTRY_NEAR_HIGH = 0.97       # reserve must be within 3% of its recent high
+ENTRY_MIN_RAMP_SHORT = 1.05  # reserve multiple over the short window
+ENTRY_NEAR_HIGH = 0.95       # reserve must be within 5% of its recent high
 ENTRY_MIN_BUYERS = 14
 ENTRY_MIN_BUYS = 18
 ENTRY_MAX_SELL_FRAC = 0.20
@@ -68,21 +68,21 @@ ENTRY_STAKE = 0.65           # SOL per strict entry (before 1% reserve cap)
 ENTRY_MIN_STAKE = 0.05
 
 # --- adds: only into a profitable, still-climbing position ---------------
-ADD_SIZE = 0.40
-ADD_LIMIT = 4
+ADD_SIZE = 0.50
+ADD_LIMIT = 5
 ADD_MIN_GAIN = 1.0
 ADD_MIN_RAMP_LONG = 1.10
 ADD_SPACING = 8              # slots between adds
-ADD_MAX_COST = 2.20          # SOL of total position cost
+ADD_MAX_COST = 3.80          # SOL of total position cost
 
 # --- exits: bank early, trail the rest ------------------------------------
 EXIT_BANK_GAIN = 1.80        # sell half the tokens here
 EXIT_BANK_FRAC = 0.5
-EXIT_TAKE_PROFIT = 5.0
+EXIT_TAKE_PROFIT = 6.0
 EXIT_STOP_LOSS = 0.90
 EXIT_TRAIL_ARM = 2.20
 EXIT_TRAIL_KEEP = 0.75       # sell the rest if gain falls to 75% of best
-EXIT_MAX_HOLD = 240          # slots
+EXIT_MAX_HOLD = 450          # slots
 EXIT_STALE_AFTER = 100       # slots
 EXIT_STALE_GAIN = 1.05
 EXIT_COLLAPSE = 0.68         # real reserve vs its peak for this position
